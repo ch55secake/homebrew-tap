@@ -1,8 +1,8 @@
 class CaelumCli < Formula
   desc "Command-line interface for the Caelum coding workspace"
   homepage "https://github.com/caelurium/caelum"
-  url "https://github.com/caelurium/caelum/releases/download/v0.1.238/caelum-cli-v0.1.238-aarch64-apple-darwin.tar.gz"
-  sha256 "ed1d440c3a2551f66e86b221633ced1cb382242eb91eca196f4edc89e8ddaf06"
+  url "https://github.com/caelurium/caelum/releases/download/v0.1.241/caelum-cli-v0.1.241-aarch64-apple-darwin.tar.gz"
+  sha256 "c44c311debe5d953e06847ed3228b64489089522e3a69608f903e35f0d3f0a94"
   license "MIT"
 
   depends_on arch: :arm64
