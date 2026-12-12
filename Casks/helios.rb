@@ -1,6 +1,6 @@
 cask "helios" do
-  version "0.1.0"
-  sha256 "8a391076f38045ca21cda43564676d4c38da51d3765fb4f27d64b9116c73af6d"
+  version "0.1.1"
+  sha256 "29812e05f95f4ff0f3f3e1470f21c26969320d515742cfe7202c3170be2418d9"
 
   url "https://github.com/ch55secake/helios/releases/download/v#{version}/Helios-v#{version}-aarch64.dmg"
   name "Helios"
