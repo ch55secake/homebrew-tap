@@ -1,0 +1,55 @@
+name: Update Nova formula
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: nova-formula-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read latest Nova release
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/ch55secake/nova/releases/latest > "$RUNNER_TEMP/release.json"
+          python3 scripts/update_nova.py < "$RUNNER_TEMP/release.json"
+          if ! git diff --quiet -- Formula/n/nova.rb; then
+            echo "tag=$(jq -r .tag_name "$RUNNER_TEMP/release.json")" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: Homebrew/actions/setup-homebrew@main
+        if: steps.update.outputs.tag
+      - name: Install and test Nova
+        if: steps.update.outputs.tag
+        run: |
+          tap_path="$(brew --repository)/Library/Taps/ch55secake/homebrew-tap"
+          mkdir -p "$(dirname "$tap_path")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_path"
+          brew trust --tap ch55secake/tap
+          brew style Formula/n/nova.rb
+          brew install ch55secake/tap/nova
+          brew test ch55secake/tap/nova
+      - uses: peter-evans/create-pull-request@v8
+        if: steps.update.outputs.tag
+        id: pr
+        with:
+          branch: automation/nova-formula
+          add-paths: Formula/n/nova.rb
+          title: "chore(nova): update formula to ${{ steps.update.outputs.tag }}"
+          commit-message: "chore(nova): update formula to ${{ steps.update.outputs.tag }}"
+          body: Update Nova and its four release archive checksums.
+      - name: Merge formula update
+        if: steps.pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+        run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "${{ steps.pr.outputs.pull-request-head-sha }}"
