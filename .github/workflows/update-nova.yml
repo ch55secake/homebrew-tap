@@ -15,6 +15,10 @@ jobs:
     steps:
       # This action checks out the tap, replacing any edits in the workspace.
       - uses: Homebrew/actions/setup-homebrew@main
+      # The dispatch SHA can predate a formula update that just left the queue.
+      - name: Pick up earlier formula updates
+        if: github.ref == 'refs/heads/main'
+        run: git merge --ff-only origin/main
       - name: Read latest Nova release
         id: update
         env:
