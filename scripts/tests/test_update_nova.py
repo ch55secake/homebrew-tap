@@ -17,9 +17,8 @@ class NovaReleaseTests(unittest.TestCase):
 
     def test_binds_checksums_by_platform_and_is_idempotent(self):
         result = render(self.formula, self.release)
-        self.assertIn('version "999.0.0"', result)
         for asset in self.release["assets"]:
-            suffix = asset["name"].removeprefix("nova_999.0.0")
+            suffix = "/v999.0.0/" + asset["name"]
             self.assertIn(f'{suffix}"\n      sha256 "{asset["digest"][7:]}"', result)
         self.assertEqual(render(result, self.release), result)
 

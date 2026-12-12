@@ -11,7 +11,7 @@ def render(formula, release):
     if not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
         raise ValueError(f"Unexpected Nova tag: {tag}")
     version = tag[1:]
-    current = re.search(r'^  version "([\d.]+)"$', formula, re.M).group(1)
+    current = re.search(r"/download/v([\d.]+)/nova_", formula).group(1)
     if tuple(map(int, version.split("."))) <= tuple(map(int, current.split("."))):
         return formula
 
@@ -30,7 +30,7 @@ def render(formula, release):
             )
             if count != 1:
                 raise ValueError(f"Expected one formula entry for {suffix}")
-    return formula.replace(f'version "{current}"', f'version "{version}"')
+    return formula.replace(f"/v{current}/nova_{current}_", f"/v{version}/nova_{version}_")
 
 
 if __name__ == "__main__":
