@@ -13,7 +13,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      # This action checks out the tap, replacing any edits in the workspace.
+      - uses: Homebrew/actions/setup-homebrew@main
       - name: Read latest Nova release
         id: update
         env:
@@ -24,20 +25,21 @@ jobs:
           if ! git diff --quiet -- Formula/n/nova.rb; then
             echo "tag=$(jq -r .tag_name "$RUNNER_TEMP/release.json")" >> "$GITHUB_OUTPUT"
           fi
-      - uses: Homebrew/actions/setup-homebrew@main
-        if: steps.update.outputs.tag
       - name: Install and test Nova
         if: steps.update.outputs.tag
+        env:
+          TAG: ${{ steps.update.outputs.tag }}
         run: |
-          tap_path="$(brew --repository)/Library/Taps/ch55secake/homebrew-tap"
-          mkdir -p "$(dirname "$tap_path")"
-          ln -s "$GITHUB_WORKSPACE" "$tap_path"
-          brew trust --tap ch55secake/tap
           brew style Formula/n/nova.rb
           brew install ch55secake/tap/nova
+          installed="$(nova --version)"
+          if [[ "$installed" != "nova ${TAG#v}" ]]; then
+            echo "::error::Expected Nova $TAG, installed $installed"
+            exit 1
+          fi
           brew test ch55secake/tap/nova
       - uses: peter-evans/create-pull-request@v8
-        if: steps.update.outputs.tag
+        if: github.ref == 'refs/heads/main' && steps.update.outputs.tag
         id: pr
         with:
           branch: automation/nova-formula
