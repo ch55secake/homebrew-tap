@@ -1,7 +1,5 @@
 name: Update Helios cask
 on:
-  schedule:
-    - cron: "23 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,15 +17,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          status=$(curl -sS -o release.json -w '%{http_code}' \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/ch55secake/helios/releases/latest)
-          if [[ "$status" == 404 && ! -f Casks/helios.rb ]]; then
-            echo "Waiting for the first public release"
-            exit 0
-          fi
-          [[ "$status" == 200 ]]
-          python3 scripts/update_helios.py < release.json >> "$GITHUB_OUTPUT"
+          gh api repos/ch55secake/helios/releases/latest |
+            python3 scripts/update_helios.py >> "$GITHUB_OUTPUT"
 
   update:
     needs: check
