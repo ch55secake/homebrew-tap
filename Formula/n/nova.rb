@@ -4,21 +4,21 @@ class Nova < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.8/nova_1.0.8_darwin_arm64.tar.gz"
-      sha256 "ba6b5de6af38a538bd10a8708f0224ff56ce418896a35b4505c67c91c1d267ef"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.9/nova_1.0.9_darwin_arm64.tar.gz"
+      sha256 "43fa2d469b2ca2ebe02b25ec1822e78774db09d21e40f6123336657fe0551ea9"
     else
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.8/nova_1.0.8_darwin_amd64.tar.gz"
-      sha256 "a94581c2e6a2f7346591cc8dba16b6b3790263b4690c32fbc63a8fb8f80be888"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.9/nova_1.0.9_darwin_amd64.tar.gz"
+      sha256 "b8f5ad906545a6358be8afb843c27acdb9430c248db4d9ab7cecdd0182fddabb"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.8/nova_1.0.8_linux_arm64.tar.gz"
-      sha256 "fabba8da030623d5b0d59a4584327dd02318265a02545dfc0521aa04735de09e"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.9/nova_1.0.9_linux_arm64.tar.gz"
+      sha256 "b429e5d39b55a7b8f4d352251a7440ce948dd0783372172da34f2df057e54392"
     else
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.8/nova_1.0.8_linux_amd64.tar.gz"
-      sha256 "ad947f7f8548c55ba8f674ce20a7c8a5cd6d0000239146fbae77330a981bccdf"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.9/nova_1.0.9_linux_amd64.tar.gz"
+      sha256 "f97c599c6b54401f862669bc2fa2747f6047de6ca88a984b5a61d2f8de108fdd"
     end
   end
 
