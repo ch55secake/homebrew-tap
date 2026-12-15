@@ -1,0 +1,59 @@
+name: Update boatr formula
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: boatr-formula-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find latest stable release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/caelurium/boat-cli-rs/releases \
+            --jq 'map(select(.draft == false and .prerelease == false)) | first // empty' \
+            > "$RUNNER_TEMP/release.json"
+          if [[ -s "$RUNNER_TEMP/release.json" ]]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: Homebrew/actions/setup-homebrew@main
+        if: steps.release.outputs.available
+      - name: Render formula
+        if: steps.release.outputs.available
+        id: update
+        run: |
+          git merge --ff-only origin/main
+          python3 scripts/update_boatr.py < "$RUNNER_TEMP/release.json" >> "$GITHUB_OUTPUT"
+      - name: Install and test boatr
+        if: steps.update.outputs.tag
+        run: |
+          brew trust --tap ch55secake/tap
+          brew style Formula/b/boatr.rb
+          brew install ch55secake/tap/boatr
+          brew test ch55secake/tap/boatr
+      - uses: peter-evans/create-pull-request@v8
+        if: github.ref == 'refs/heads/main' && steps.update.outputs.tag
+        id: pr
+        with:
+          branch: automation/boatr-formula
+          add-paths: Formula/b/boatr.rb
+          title: "chore(boatr): update formula to ${{ steps.update.outputs.tag }}"
+          commit-message: "chore(boatr): update formula to ${{ steps.update.outputs.tag }}"
+          body: Update boatr and its four release archive checksums.
+      - name: Merge formula update
+        if: steps.pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          HEAD_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+        run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"
