@@ -1,0 +1,35 @@
+name: Update Tachyon formula
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: tachyon-formula-update
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Render and test the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git merge --ff-only origin/main
+          gh api repos/ch55secake/tachyon/releases/latest | python3 scripts/update_tachyon.py
+          brew style --fix Formula/t/tachyon.rb
+          brew install ch55secake/tap/tachyon
+          brew test ch55secake/tap/tachyon
+      - uses: peter-evans/create-pull-request@v8
+        id: pr
+        with:
+          branch: automation/tachyon-formula
+          add-paths: Formula/t/tachyon.rb
+          title: "chore(tachyon): publish latest release"
+          commit-message: "chore(tachyon): publish latest release"
+          body: Update Tachyon and its four archive checksums.
+      - if: steps.pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+        run: gh pr merge "$PR" --squash --delete-branch --match-head-commit "${{ steps.pr.outputs.pull-request-head-sha }}"
