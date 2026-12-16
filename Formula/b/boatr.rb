@@ -5,21 +5,21 @@ class Boatr < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.6.0/boatr_0.6.0_darwin_arm64.tar.gz"
-      sha256 "8d76dcb09df84b7fdc5ccc1f81119714b8a8e948d89af7b068b94df432d804e1"
+      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.9.0/boatr_0.9.0_darwin_arm64.tar.gz"
+      sha256 "9e8c2231336257c23aad95d6057af5cca2a5b88b07948842883b2ea40fb6a7b0"
     else
-      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.6.0/boatr_0.6.0_darwin_amd64.tar.gz"
-      sha256 "70fe7025ec6f7bbfa76f595a20c5b9050ace7bcfa082e3baf49ee130206211a0"
+      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.9.0/boatr_0.9.0_darwin_amd64.tar.gz"
+      sha256 "a9da122a34fe85caac98647a85f3c80db04957e4f04b189f668331a9cfe11af9"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.6.0/boatr_0.6.0_linux_arm64.tar.gz"
-      sha256 "4e0565e5c776524a84c18dbec01f9205e373085131dfb9ee8eeaa169e3081ae3"
+      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.9.0/boatr_0.9.0_linux_arm64.tar.gz"
+      sha256 "9133da2c8d0e679a98048760c1f2b5d6a53e6525abeaf739d910f94f1235e0e9"
     else
-      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.6.0/boatr_0.6.0_linux_amd64.tar.gz"
-      sha256 "58afa217af1a02890c34272522b9c2cd21be89da07b71e743bf00cc196604b80"
+      url "https://github.com/caelurium/boat-cli-rs/releases/download/v0.9.0/boatr_0.9.0_linux_amd64.tar.gz"
+      sha256 "35b3335545e31987af4e16bcdd70b1737381717052276a719e50f448ae3498ec"
     end
   end
 
