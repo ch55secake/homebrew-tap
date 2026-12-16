@@ -5,21 +5,21 @@ class Tachyon < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/tachyon/releases/download/v1.0.0/tachyon_1.0.0_darwin_arm64.tar.gz"
-      sha256 "d222842dea20dc34d4fcf197cb87ccce8eeb8eb2fb2ff2954aea3e68088195e7"
+      url "https://github.com/ch55secake/tachyon/releases/download/v1.1.0/tachyon_1.1.0_darwin_arm64.tar.gz"
+      sha256 "7e67a5f793a4752bc003859146cfb1f21bcd05f3b3de1b1a57cfa9668d097c25"
     else
-      url "https://github.com/ch55secake/tachyon/releases/download/v1.0.0/tachyon_1.0.0_darwin_amd64.tar.gz"
-      sha256 "e299b98168dcd2372e21b40d9eb316f54fe36f511e16d28d14a5c1b3b0c9234c"
+      url "https://github.com/ch55secake/tachyon/releases/download/v1.1.0/tachyon_1.1.0_darwin_amd64.tar.gz"
+      sha256 "00807e8ea0658e750cbf87bc64e1b8d55e63c251a9bb54dabd03bdde6c6a17d1"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/tachyon/releases/download/v1.0.0/tachyon_1.0.0_linux_arm64.tar.gz"
-      sha256 "7ee883fcdb60e636595268a506f3b74c3972d0a0dd68728d833b58412cc621c8"
+      url "https://github.com/ch55secake/tachyon/releases/download/v1.1.0/tachyon_1.1.0_linux_arm64.tar.gz"
+      sha256 "45981d5a0953f4aae7353197a0b88f46ff0d2ab66e5646276354bbe7ab3074aa"
     else
-      url "https://github.com/ch55secake/tachyon/releases/download/v1.0.0/tachyon_1.0.0_linux_amd64.tar.gz"
-      sha256 "4722afd83958be5d38c974cc899f6d7c5e9169bed736fcab8ada9e947a3bef26"
+      url "https://github.com/ch55secake/tachyon/releases/download/v1.1.0/tachyon_1.1.0_linux_amd64.tar.gz"
+      sha256 "5498459ef096723c37985270c042b38289e95afaefabf021b3cf383d858a1de1"
     end
   end
 
