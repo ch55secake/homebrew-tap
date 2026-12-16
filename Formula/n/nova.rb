@@ -1,30 +1,29 @@
 class Nova < Formula
   desc "Distributed build engine for personal compute fleets"
   homepage "https://github.com/ch55secake/nova"
-  revision 1
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.19/nova_1.0.19_darwin_arm64.tar.gz"
-      sha256 "c63e5d7132f637748a2bc15345aca2549dad3ff970d4845597cd153cd930770c"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.20/nova_1.0.20_darwin_arm64.tar.gz"
+      sha256 "2b1a17f07f7e02d60045c34b0502be6ccea397cb57c6fb97a5c8075128f73aac"
     else
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.19/nova_1.0.19_darwin_amd64.tar.gz"
-      sha256 "d361969a729ac072ffd52f74e6b893e9cbb0925eabaeab6d462e26563c2106bb"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.20/nova_1.0.20_darwin_amd64.tar.gz"
+      sha256 "3d1c656622a226159405d9a7976214553799fac924faafec21d680db3f4cab06"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.19/nova_1.0.19_linux_arm64.tar.gz"
-      sha256 "e60c2687dadefc57080d01efdc71305dc80da87c74118b13fcd75770f760bcfb"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.20/nova_1.0.20_linux_arm64.tar.gz"
+      sha256 "0a00cfc95688c4ea3a39d2585488c6aead27d8ba1d61bef0e0e40ebf559e0686"
     else
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.19/nova_1.0.19_linux_amd64.tar.gz"
-      sha256 "cff2eb8a3c2cc9ef3337256c8d20be9a8d5a1ca89ec86935061ed2800ab961a0"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.20/nova_1.0.20_linux_amd64.tar.gz"
+      sha256 "8d91b75325dc1c5320faba41b2cec764ba3ec432262bcde96ce59a69e9e57432"
     end
   end
 
   resource "boat" do
-    url "https://raw.githubusercontent.com/ch55secake/nova/v1.0.19/contrib/providers/boat.py"
+    url "https://raw.githubusercontent.com/ch55secake/nova/v1.0.20/contrib/providers/boat.py"
     sha256 "ed00a511b5010075aeedb85c22f90c96381d1262f9b5c829e66113f623423292"
   end
 
