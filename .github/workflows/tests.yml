@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - name: Set up Homebrew
         uses: Homebrew/actions/setup-homebrew@main
       - name: Register checked-out tap
@@ -24,7 +26,15 @@ jobs:
       - name: Test Caelum release renderer
         run: python3 -m unittest discover -s scripts/tests
       - name: Audit formulae
-        run: brew audit --new --strict --online --tap ch55secake/tap
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          brew audit --strict --online --tap ch55secake/tap
+          # Existing formulae can carry revisions for packaging-only changes.
+          git diff --diff-filter=A --name-only -z "$BASE" HEAD -- 'Formula/*.rb' |
+            while IFS= read -r -d '' file; do
+              brew audit --new --strict --online "ch55secake/tap/$(basename "$file" .rb)" || exit 1
+            done
       - name: Check formula style
         run: brew style Formula/a/apollo.rb Formula/a/augur.rb Formula/c/convoy.rb Formula/g/glance.rb Formula/o/orbit.rb Formula/s/symphony.rb
       - name: Check Caelum package style

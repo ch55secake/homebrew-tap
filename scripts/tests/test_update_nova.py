@@ -16,13 +16,15 @@ class NovaReleaseTests(unittest.TestCase):
         }
 
     def test_binds_checksums_by_platform_and_is_idempotent(self):
-        result = render(self.formula, self.release)
+        result = render(self.formula, self.release, "b" * 64)
+        self.assertIn('/v999.0.0/contrib/providers/boat.py"\n    sha256 "' + "b" * 64 + '"', result)
+        self.assertNotIn("  revision ", result)
         for asset in self.release["assets"]:
             suffix = "/v999.0.0/" + asset["name"]
             self.assertIn(f'{suffix}"\n      sha256 "{asset["digest"][7:]}"', result)
-        self.assertEqual(render(result, self.release), result)
+        self.assertEqual(render(result, self.release, "b" * 64), result)
 
     def test_incomplete_release_is_rejected(self):
         self.release["assets"].pop()
         with self.assertRaisesRegex(ValueError, "darwin_arm64"):
-            render(self.formula, self.release)
+            render(self.formula, self.release, "b" * 64)

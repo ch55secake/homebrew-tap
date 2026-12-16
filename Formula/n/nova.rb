@@ -1,6 +1,7 @@
 class Nova < Formula
   desc "Distributed build engine for personal compute fleets"
   homepage "https://github.com/ch55secake/nova"
+  revision 1
 
   on_macos do
     if Hardware::CPU.arm?
@@ -22,11 +23,22 @@ class Nova < Formula
     end
   end
 
+  resource "boat" do
+    url "https://raw.githubusercontent.com/ch55secake/nova/v1.0.19/contrib/providers/boat.py"
+    sha256 "ed00a511b5010075aeedb85c22f90c96381d1262f9b5c829e66113f623423292"
+  end
+
   def install
     bin.install "nova"
+    libexec.install resource("boat")
+    system bin/"nova", "integrate", "agents", "--dir", libexec/"agents"
   end
 
   test do
     assert_equal "nova #{version}", shell_output("#{bin}/nova --version").strip
+    assert_path_exists libexec/"boat.py"
+    assert_path_exists libexec/"agents/init.zsh"
+    assert_path_exists libexec/"agents/bin/cargo"
+    assert_match "installed", shell_output("#{bin}/nova integrate status --dir #{libexec}/agents")
   end
 end
