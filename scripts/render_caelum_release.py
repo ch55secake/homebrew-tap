@@ -39,19 +39,16 @@ def update_readme(tap: Path) -> None:
     content = readme.read_text()
     start, end = README_MARKERS
     section = f"""{start}
-## Caelum
+## Install
 
-On Apple Silicon Macs, install the desktop app and standalone CLI separately:
+Use the package names below to install directly from the tap. For example,
+on Apple silicon Macs, install the Caelum app and CLI separately:
 
 ```sh
 brew install --cask ch55secake/tap/caelum
 brew install ch55secake/tap/caelum-cli
 ```
 
-Caelum is not notarized by Apple. After the first launch attempt, macOS may require
-**System Settings → Privacy & Security → Open Anyway**. See the
-[release guide](https://github.com/caelurium/caelum/blob/main/docs/releasing.md)
-for direct downloads and installation details.
 {end}"""
     if start in content and end in content:
         before, remainder = content.split(start, maxsplit=1)
