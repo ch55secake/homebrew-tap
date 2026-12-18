@@ -1,6 +1,7 @@
 # homebrew-tap
 
-Homebrew tap for command-line tools and macOS apps.
+Personal Homebrew tap for command-line tools and macOS apps published by
+[ch55secake](https://github.com/ch55secake).
 
 <!-- BEGIN CAELUM PACKAGES -->
 ## Install
