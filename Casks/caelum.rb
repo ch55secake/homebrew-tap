@@ -1,6 +1,6 @@
 cask "caelum" do
-  version "0.1.299"
-  sha256 "72f583da648026c48d13384cbcb333e6984737c7df5667c5430bb294f9b8c7b6"
+  version "0.1.304"
+  sha256 "e50b03abf0ca924d50b45427037cbf064d69199b3826eeeb9d4399acff4e1414"
 
   url "https://github.com/caelurium/caelum/releases/download/v#{version}/Caelum-v#{version}-aarch64.dmg"
   name "Caelum"
