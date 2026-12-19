@@ -4,26 +4,26 @@ class Nova < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.29/nova_1.0.29_darwin_arm64.tar.gz"
-      sha256 "b656b5ef0d1ca8b9a11941dcdfeb625844fae479a6281052c616d895dddf2010"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.30/nova_1.0.30_darwin_arm64.tar.gz"
+      sha256 "b902b1d39288224cdf1c0ce1505cfd3edad5d3f976056c5a93eb3f41109817f4"
     else
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.29/nova_1.0.29_darwin_amd64.tar.gz"
-      sha256 "30b47d1c99f39d031e44b2464fa8edacc392bc1249c2b0427481a99cf3f9d1b0"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.30/nova_1.0.30_darwin_amd64.tar.gz"
+      sha256 "ad37cefbb3d070c5b8655f9fbe138d1137e7f67f7ebfec099a81c3335a160860"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.29/nova_1.0.29_linux_arm64.tar.gz"
-      sha256 "f507df455cf71adef54ac5afdcb1d5feebce59a9f71bf874690bf26f4316fb9b"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.30/nova_1.0.30_linux_arm64.tar.gz"
+      sha256 "83c0a424fe14726347dda45400cf7a961b19f08277a9f436bbbc9d0a26b8527a"
     else
-      url "https://github.com/ch55secake/nova/releases/download/v1.0.29/nova_1.0.29_linux_amd64.tar.gz"
-      sha256 "ebf8f97571fdb1ca4d2520410bcf84b2863765ab63f06c82b188e8687f411839"
+      url "https://github.com/ch55secake/nova/releases/download/v1.0.30/nova_1.0.30_linux_amd64.tar.gz"
+      sha256 "b5a4c944bb3e22c0263a3c3fd3d9dca25005fa598b4471a162c73af224bd6816"
     end
   end
 
   resource "boat" do
-    url "https://raw.githubusercontent.com/ch55secake/nova/v1.0.29/contrib/providers/boat.py"
+    url "https://raw.githubusercontent.com/ch55secake/nova/v1.0.30/contrib/providers/boat.py"
     sha256 "ed00a511b5010075aeedb85c22f90c96381d1262f9b5c829e66113f623423292"
   end
 
