@@ -1,0 +1,54 @@
+name: Update Conflux formula
+
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: conflux-formula-update
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for a new stable release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/ch55secake/conflux/releases/latest --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          formula=$(gh api "repos/$GITHUB_REPOSITORY/contents/Formula/c/conflux.rb" -H 'Accept: application/vnd.github.raw+json')
+          if grep -Fq "/releases/download/$tag/" <<< "$formula"; then
+            echo "Conflux $tag is already in the tap."
+          else
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: Homebrew/actions/setup-homebrew@main
+        if: steps.release.outputs.tag
+        with:
+          token: ${{ github.token }}
+      - uses: ch55secake/conflux@1623e4d0338848f2a727952f986365703b6da15f
+        if: steps.release.outputs.tag
+        with:
+          setup-only: 'true'
+      - name: Verify archives, test the formula and open or refresh its PR
+        if: steps.release.outputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          tap=$(brew --repository ch55secake/tap)
+          brew trust --tap ch55secake/tap
+          git -C "$tap" merge --ff-only origin/main
+          git -C "$tap" config user.name 'github-actions[bot]'
+          git -C "$tap" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # The version check must run the newly installed binary, not the updater.
+          export PATH="$(brew --prefix)/bin:$PATH"
+          "$RUNNER_TEMP/conflux-bin/conflux" recover --config "$tap/.github/conflux.toml" \
+            --tag "$TAG" --only homebrew --apply --tap-checkout "$tap"
