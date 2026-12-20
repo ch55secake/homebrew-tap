@@ -37,6 +37,15 @@ jobs:
             done
       - name: Check formula style
         run: brew style Formula/a/apollo.rb Formula/a/augur.rb Formula/c/convoy.rb Formula/g/glance.rb Formula/o/orbit.rb Formula/s/symphony.rb
+      - name: Install and test Conflux when its formula changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git diff --quiet "$BASE" HEAD -- Formula/c/conflux.rb; then
+            brew style Formula/c/conflux.rb
+            brew install ch55secake/tap/conflux
+            brew test ch55secake/tap/conflux
+          fi
       - name: Check Caelum package style
         if: ${{ hashFiles('Formula/c/caelum-cli.rb') != '' && hashFiles('Casks/caelum.rb') != '' }}
         run: brew style Formula/c/caelum-cli.rb Casks/caelum.rb

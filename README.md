@@ -38,6 +38,7 @@ launch, go to **System Settings → Privacy & Security → Open Anyway**.
 | `augur` | Monitor SSH connections and terminate sessions with unrecognized keys | [ch55secake/augur](https://github.com/ch55secake/augur) |
 | `boatr` | Command-line interface for Boat sandboxes | [caelurium/boat-cli-rs](https://github.com/caelurium/boat-cli-rs) |
 | `caelum-cli` | Command-line interface for the Caelum coding workspace | [caelurium/caelum](https://github.com/caelurium/caelum) |
+| `conflux` | Publish GitHub releases and track Homebrew distribution | [ch55secake/conflux](https://github.com/ch55secake/conflux) |
 | `convoy` | Orchestrate multiple Alpine Linux containers and tasks | [ch55secake/convoy](https://github.com/ch55secake/convoy) |
 | `glance` | TUI dashboard for managing GitHub pull requests | [ch55secake/glance](https://github.com/ch55secake/glance) |
 | `nova` | Distributed build engine for personal compute fleets | [ch55secake/nova](https://github.com/ch55secake/nova) |
