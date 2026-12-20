@@ -5,21 +5,21 @@ class Conflux < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/conflux/releases/download/v1.0.3/conflux_1.0.3_darwin_arm64.tar.gz"
-      sha256 "d69b4e8d6ac37db291249c692f5dfed332cdf15bded3b67045a6ae0a02f56896"
+      url "https://github.com/ch55secake/conflux/releases/download/v1.0.4/conflux_1.0.4_darwin_arm64.tar.gz"
+      sha256 "3c236339bf48d1b41fb52bf8d9ac283ec2895ff6dbc52791dabf4bcaabcbc574"
     else
-      url "https://github.com/ch55secake/conflux/releases/download/v1.0.3/conflux_1.0.3_darwin_amd64.tar.gz"
-      sha256 "282ec4a8b8cb5f79ee0d599412c6d737cf2fccd0aac43686c1020de17d46fad4"
+      url "https://github.com/ch55secake/conflux/releases/download/v1.0.4/conflux_1.0.4_darwin_amd64.tar.gz"
+      sha256 "1df5784a76262c45f4e6a9993464076faae414cce8ec275d4fcf40349bef2353"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/conflux/releases/download/v1.0.3/conflux_1.0.3_linux_arm64.tar.gz"
-      sha256 "4c8b6d3f321decebc6418fecc247da74650290610f8a1234856d090ce2ec0db4"
+      url "https://github.com/ch55secake/conflux/releases/download/v1.0.4/conflux_1.0.4_linux_arm64.tar.gz"
+      sha256 "96ef866f26623cdcac93bc1cb9f2bf3c846f3de005251dd14198a1fcd75003ad"
     else
-      url "https://github.com/ch55secake/conflux/releases/download/v1.0.3/conflux_1.0.3_linux_amd64.tar.gz"
-      sha256 "fd0c5df247a995171ea5cb6c7771e1ee57d3f5a7c7b7ceacfea9a208252969fe"
+      url "https://github.com/ch55secake/conflux/releases/download/v1.0.4/conflux_1.0.4_linux_amd64.tar.gz"
+      sha256 "e26b44be706bdd7daf70d355e5dc117a8a10f75fca46a873462ff4c826037836"
     end
   end
 
