@@ -2,7 +2,7 @@ name: Update Conflux formula
 
 on:
   schedule:
-    - cron: "37 */6 * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,6 @@ concurrency: conflux-formula-update
 
 jobs:
   update:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Check for a new stable release
@@ -31,24 +30,63 @@ jobs:
           fi
       - uses: Homebrew/actions/setup-homebrew@main
         if: steps.release.outputs.tag
-        with:
-          token: ${{ github.token }}
-      - uses: ch55secake/conflux@1623e4d0338848f2a727952f986365703b6da15f
+      - uses: ch55secake/conflux@0526887e84b243f9362e966fe722ed02bf3e6824
         if: steps.release.outputs.tag
         with:
           setup-only: 'true'
-      - name: Verify archives, test the formula and open or refresh its PR
+      - name: Verify the release and render the formula with Conflux
+        id: render
         if: steps.release.outputs.tag
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.release.outputs.tag }}
         run: |
-          tap=$(brew --repository ch55secake/tap)
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            git merge --ff-only origin/main
+          fi
+          plan="$RUNNER_TEMP/conflux-plan.json"
+          conflux recover --config .github/conflux.toml --tag "$TAG" --only homebrew --dry-run --json > "$plan" || {
+            jq .Report "$plan"
+            exit 1
+          }
+          jq .Report "$plan"
+          if jq -e '.Report.Action == "none" or .Report.Action == "wait"' "$plan" >/dev/null; then
+            exit 0
+          fi
+          jq -ej --arg tag "$TAG" --arg base "$(git rev-parse origin/main)" '
+            select(.Report.Integrity == "verified" and .Report.Action == "open_pr"
+              and .Snapshot.Tag == $tag and .Snapshot.Latest == $tag and .Snapshot.TapCommit == $base)
+            | .Preview["Formula/c/conflux.rb"] | strings | select(length > 0)
+          ' "$plan" > Formula/c/conflux.rb
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+      - name: Audit, install and test the rendered formula
+        if: steps.render.outputs.tag
+        env:
+          TAG: ${{ steps.render.outputs.tag }}
+        run: |
           brew trust --tap ch55secake/tap
-          git -C "$tap" merge --ff-only origin/main
-          git -C "$tap" config user.name 'github-actions[bot]'
-          git -C "$tap" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          # The version check must run the newly installed binary, not the updater.
-          export PATH="$(brew --prefix)/bin:$PATH"
-          "$RUNNER_TEMP/conflux-bin/conflux" recover --config "$tap/.github/conflux.toml" \
-            --tag "$TAG" --only homebrew --apply --tap-checkout "$tap"
+          brew style Formula/c/conflux.rb
+          brew audit --strict --online --formula ch55secake/tap/conflux
+          brew install ch55secake/tap/conflux
+          brew test ch55secake/tap/conflux
+          installed="$(brew --prefix ch55secake/tap/conflux)/bin/conflux"
+          test "$("$installed" --version)" = "conflux ${TAG#v}"
+      - uses: peter-evans/create-pull-request@v8
+        if: github.ref == 'refs/heads/main' && steps.render.outputs.tag
+        id: pr
+        with:
+          branch: automation/conflux-formula
+          add-paths: Formula/c/conflux.rb
+          title: "chore(conflux): update formula to ${{ steps.render.outputs.tag }}"
+          commit-message: "chore(conflux): update formula to ${{ steps.render.outputs.tag }}"
+          body: Update Conflux and its four release archive checksums.
+      - name: Merge the tested formula update
+        if: steps.pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          HEAD_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+          TAG: ${{ steps.render.outputs.tag }}
+        run: |
+          test "$(gh api repos/ch55secake/conflux/releases/latest --jq .tag_name)" = "$TAG"
+          gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"
