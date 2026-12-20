@@ -1,4 +1,4 @@
-name: Update Conflux formula
+name: update-conflux-formula
 
 on:
   schedule:
