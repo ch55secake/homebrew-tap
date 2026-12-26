@@ -1,0 +1,11 @@
+repository = "ch55secake/infinite-forest"
+
+[artifacts]
+archive = "infinite-forest_{version}_{os}_{arch}.tar.gz"
+checksums = "checksums.txt"
+targets = ["darwin/amd64", "darwin/arm64", "linux/amd64", "linux/arm64"]
+
+[homebrew]
+tap = "ch55secake/homebrew-tap"
+formula = "Formula/i/inforest.rb"
+branch = "automation/inforest-formula"

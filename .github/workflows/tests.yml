@@ -46,6 +46,15 @@ jobs:
             brew install ch55secake/tap/conflux
             brew test ch55secake/tap/conflux
           fi
+      - name: test-inforest
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if ! git diff --quiet "$BASE" HEAD -- Formula/i/inforest.rb; then
+            brew style Formula/i/inforest.rb
+            brew install ch55secake/tap/inforest
+            brew test ch55secake/tap/inforest
+          fi
       - name: Check Caelum package style
         if: ${{ hashFiles('Formula/c/caelum-cli.rb') != '' && hashFiles('Casks/caelum.rb') != '' }}
         run: brew style Formula/c/caelum-cli.rb Casks/caelum.rb
