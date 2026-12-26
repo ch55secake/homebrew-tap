@@ -41,6 +41,7 @@ launch, go to **System Settings → Privacy & Security → Open Anyway**.
 | `conflux` | Publish GitHub releases and track Homebrew distribution | [ch55secake/conflux](https://github.com/ch55secake/conflux) |
 | `convoy` | Orchestrate multiple Alpine Linux containers and tasks | [ch55secake/convoy](https://github.com/ch55secake/convoy) |
 | `glance` | TUI dashboard for managing GitHub pull requests | [ch55secake/glance](https://github.com/ch55secake/glance) |
+| `inforest` | Git worktrees for people and coding agents | [ch55secake/infinite-forest](https://github.com/ch55secake/infinite-forest) |
 | `nova` | Distributed build engine for personal compute fleets | [ch55secake/nova](https://github.com/ch55secake/nova) |
 | `orbit` | Terminal-native mission control for your servers | [ch55secake/orbit](https://github.com/ch55secake/orbit) |
 | `symphony` | Auditable terminal coding-agent harness | [ch55secake/symphony](https://github.com/ch55secake/symphony) |
