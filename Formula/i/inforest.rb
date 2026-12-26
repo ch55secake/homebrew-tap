@@ -1,7 +1,6 @@
 class Inforest < Formula
   desc "Git worktrees for people and coding agents"
   homepage "https://github.com/ch55secake/infinite-forest"
-  uses_from_macos "git", since: :ventura
 
   on_macos do
     if Hardware::CPU.arm?

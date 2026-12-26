@@ -1,8 +1,6 @@
 name: update-inforest-formula
 
 on:
-  schedule:
-    - cron: "17,47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,33 +14,20 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: check-latest-release
-        id: release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          tag=$(gh api repos/ch55secake/infinite-forest/releases/latest --jq .tag_name)
-          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          formula=$(gh api "repos/$GITHUB_REPOSITORY/contents/Formula/i/inforest.rb" -H 'Accept: application/vnd.github.raw+json')
-          if ! grep -Fq "/releases/download/$tag/" <<< "$formula"; then
-            echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          fi
       - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c
-        if: steps.release.outputs.tag
       - uses: ch55secake/conflux@8506fa0c4a31fbfe6d8e2fa26d4291d3455bcfdf # v1.0.17
-        if: steps.release.outputs.tag
         with:
           setup-only: 'true'
       - name: verify-and-render
         id: render
-        if: steps.release.outputs.tag
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.release.outputs.tag }}
         run: |
           git merge --ff-only origin/main
+          tag=$(gh api repos/ch55secake/infinite-forest/releases/latest --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           plan="$RUNNER_TEMP/inforest-plan.json"
-          conflux recover --config .github/inforest.toml --tag "$TAG" --only homebrew --dry-run --json > "$plan" || {
+          conflux recover --config .github/inforest.toml --tag "$tag" --only homebrew --dry-run --json > "$plan" || {
             jq .Report "$plan"
             exit 1
           }
@@ -50,12 +35,12 @@ jobs:
           if jq -e '.Report.Action == "none" or .Report.Action == "wait"' "$plan" >/dev/null; then
             exit 0
           fi
-          jq -ej --arg tag "$TAG" --arg base "$(git rev-parse HEAD)" '
+          jq -ej --arg tag "$tag" --arg base "$(git rev-parse HEAD)" '
             select(.Report.Integrity == "verified" and (.Report.Action == "open_pr" or .Report.Action == "update_pr")
               and .Snapshot.Tag == $tag and .Snapshot.Latest == $tag and .Snapshot.TapCommit == $base)
             | .Preview["Formula/i/inforest.rb"] | strings | select(length > 0)
           ' "$plan" > Formula/i/inforest.rb
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - name: test-formula
         if: steps.render.outputs.tag
         run: |
