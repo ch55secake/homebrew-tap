@@ -1,0 +1,70 @@
+name: update-inforest-formula
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: inforest-formula-update
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@8cb84bb24421587dec8b6428eaff69339e71b29c
+      - uses: ch55secake/conflux@8506fa0c4a31fbfe6d8e2fa26d4291d3455bcfdf # v1.0.17
+        with:
+          setup-only: 'true'
+      - name: verify-and-render
+        id: render
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git merge --ff-only origin/main
+          tag=$(gh api repos/ch55secake/infinite-forest/releases/latest --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          plan="$RUNNER_TEMP/inforest-plan.json"
+          conflux recover --config .github/inforest.toml --tag "$tag" --only homebrew --dry-run --json > "$plan" || {
+            jq .Report "$plan"
+            exit 1
+          }
+          jq .Report "$plan"
+          if jq -e '.Report.Action == "none" or .Report.Action == "wait"' "$plan" >/dev/null; then
+            exit 0
+          fi
+          jq -ej --arg tag "$tag" --arg base "$(git rev-parse HEAD)" '
+            select(.Report.Integrity == "verified" and (.Report.Action == "open_pr" or .Report.Action == "update_pr")
+              and .Snapshot.Tag == $tag and .Snapshot.Latest == $tag and .Snapshot.TapCommit == $base)
+            | .Preview["Formula/i/inforest.rb"] | strings | select(length > 0)
+          ' "$plan" > Formula/i/inforest.rb
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: test-formula
+        if: steps.render.outputs.tag
+        run: |
+          brew trust --tap ch55secake/tap
+          brew style Formula/i/inforest.rb
+          brew audit --strict --online --formula ch55secake/tap/inforest
+          brew install ch55secake/tap/inforest
+          brew test ch55secake/tap/inforest
+      - uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8
+        if: steps.render.outputs.tag
+        id: pr
+        with:
+          branch: automation/inforest-formula
+          add-paths: Formula/i/inforest.rb
+          title: "chore(inforest): update formula to ${{ steps.render.outputs.tag }}"
+          commit-message: "chore(inforest): update formula to ${{ steps.render.outputs.tag }}"
+          body: Update inforest and its four release archive checksums.
+      - name: merge-formula-update
+        if: steps.pr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.render.outputs.tag }}
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          HEAD_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+        run: |
+          test "$(gh api repos/ch55secake/infinite-forest/releases/latest --jq .tag_name)" = "$TAG"
+          gh pr merge "$PR" --squash --delete-branch --match-head-commit "$HEAD_SHA"
