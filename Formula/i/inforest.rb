@@ -4,21 +4,21 @@ class Inforest < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.15/infinite-forest_0.1.15_darwin_arm64.tar.gz"
-      sha256 "231b9c35a1680bd996e0e7f96e2da99a8e8d77717b03e3650fb034c7b5fe8df0"
+      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.16/infinite-forest_0.1.16_darwin_arm64.tar.gz"
+      sha256 "5c48a0e4cbc1d434cee91ba5b914e0e2570975b0eadf998b7929928ade5b8da5"
     else
-      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.15/infinite-forest_0.1.15_darwin_amd64.tar.gz"
-      sha256 "4031bc0860e4534bba90cc5c633a07851f1e0902d0183e8221b0ceb023b42637"
+      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.16/infinite-forest_0.1.16_darwin_amd64.tar.gz"
+      sha256 "27e33e12f38c0fe7baf86ea8a37aec005d81d651b571a231af3ec55a5a831934"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.15/infinite-forest_0.1.15_linux_arm64.tar.gz"
-      sha256 "d982136aeba3522bf0811298d68825f3006ee85e138900f43b9787daa4237cc8"
+      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.16/infinite-forest_0.1.16_linux_arm64.tar.gz"
+      sha256 "b490f3862437ce0ccd6ef8e14a205ae9a6e42f9fb6df4d7779ab5e21818fd72f"
     else
-      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.15/infinite-forest_0.1.15_linux_amd64.tar.gz"
-      sha256 "8cffc1e8640ea1b984f327c396e5caef6251c2c561021bc32e7d2a5e595e797c"
+      url "https://github.com/ch55secake/infinite-forest/releases/download/v0.1.16/infinite-forest_0.1.16_linux_amd64.tar.gz"
+      sha256 "cb083f26795496386ef41994e81705ed66254f7cf9a96c10160abf0182a63428"
     end
   end
 
